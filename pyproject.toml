@@ -1,0 +1,20 @@
+[project]
+name = "quant-fpga-inference"
+version = "0.1.0"
+description = "Deterministic sub-microsecond fixed-point ML scoring (Ridge + XGBoost + causal EMA) accelerator for Artix-7 FPGA"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,53 @@
+name: QuantFPGAInference CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quant-and-rtl-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy scikit-learn xgboost pytest
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: Phase 1 — Train Synthetic Model, Quantize (Gate G1), and Codegen SV
+        run: |
+          python python/train_synthetic_model.py
+          python python/quantize_and_oracle.py
+          python python/compile_xgb_to_sv.py
+
+      - name: Run Python Unit Tests
+        run: pytest -v
+
+      - name: Phase 2 — Bit-Exact SystemVerilog Regression (Gate G2, 10,693 Vectors)
+        run: |
+          verilator --binary --timing -j 0 \
+            -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-DECLFILENAME \
+            --top-module tb_quant_ml_top \
+            -Irtl \
+            rtl/quant_pkg.sv \
+            rtl/axi_lite_regs.sv \
+            rtl/ridge_scorer.sv \
+            rtl/xgb_forest.sv \
+            rtl/ema_smoother.sv \
+            rtl/quant_ml_top.sv \
+            tb/tb_quant_ml_top.sv
+          ./obj_dir/Vtb_quant_ml_top

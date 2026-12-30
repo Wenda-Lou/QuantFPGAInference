@@ -1,0 +1,34 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 30 16:17:06 2026
+| Host         : 550W running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file E:/QuantFPGAInference/vivado/reports/zcu102_32t/utilization_hier.rpt
+| Design       : quant_ml_top
+| Device       : xczu9eg-ffvb1156-2-e
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|     Instance     |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------+---------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| quant_ml_top     |         (top) |       4680 |       4652 |       0 |   28 | 3307 |      0 |      1 |    0 |         23 |
+|   (quant_ml_top) |         (top) |         92 |         81 |       0 |   11 |  125 |      0 |      0 |    0 |          4 |
+|   u_ema          |  ema_smoother |       1432 |       1432 |       0 |    0 | 1134 |      0 |      1 |    0 |          0 |
+|   u_regs         | axi_lite_regs |        390 |        390 |       0 |    0 |  514 |      0 |      0 |    0 |          0 |
+|   u_ridge        |  ridge_scorer |        685 |        669 |       0 |   16 |  722 |      0 |      0 |    0 |         19 |
+|   u_xgb          |    xgb_forest |       2082 |       2081 |       0 |    1 |  812 |      0 |      0 |    0 |          0 |
++------------------+---------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

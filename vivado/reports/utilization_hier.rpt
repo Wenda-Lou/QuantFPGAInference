@@ -1,0 +1,34 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 30 16:09:10 2026
+| Host         : 550W running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file E:/QuantFPGAInference/vivado/reports/utilization_hier.rpt
+| Design       : quant_ml_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance     |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+| quant_ml_top     |         (top) |       4727 |       4699 |       0 |   28 | 3274 |      0 |      1 |         21 |
+|   (quant_ml_top) |         (top) |         95 |         84 |       0 |   11 |   92 |      0 |      0 |          2 |
+|   u_ema          |  ema_smoother |       1435 |       1435 |       0 |    0 | 1134 |      0 |      1 |          0 |
+|   u_regs         | axi_lite_regs |        432 |        432 |       0 |    0 |  514 |      0 |      0 |          0 |
+|   u_ridge        |  ridge_scorer |        685 |        669 |       0 |   16 |  722 |      0 |      0 |         19 |
+|   u_xgb          |    xgb_forest |       2082 |       2081 |       0 |    1 |  812 |      0 |      0 |          0 |
++------------------+---------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
